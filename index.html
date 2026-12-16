@@ -51,7 +51,6 @@ window.__earthExplorerFallbackTimer=setTimeout(()=>{
 },15000);
 </script>
 <script type="module">
-clearTimeout(window.__earthExplorerFallbackTimer);
 const showEngineError=(detail)=>{
  const box=document.querySelector('#notice');
  if(box){box.textContent='3D 引擎加载失败，请检查网络或浏览器 WebGL 支持后刷新页面。';box.classList.add('show');}
