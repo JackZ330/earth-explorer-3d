@@ -2,6 +2,14 @@
 
 A responsive, interactive 3D globe exploration experience built with Three.js.
 
+## Live deployment
+
+- Production (Vercel): https://earth-explorer-3d-blue.vercel.app
+- Deployment URL: https://earth-explorer-3d-e1vpb777x-jackz330.vercel.app
+- Platform: Vercel (Hobby plan), framework preset **Other** (pure static site), branch `main`; every push to `main` triggers a new production deployment.
+- Project: `earth-explorer-3d` under the `jackz330` account. First production deployment is Ready on commit `7a19c68`.
+- Note: `*.vercel.app` domains may be unreachable on some mainland China networks. If the page cannot be opened, bind a custom domain in Vercel Domains settings, or run the project locally as described below.
+
 ## Features
 
 - Interactive 3D Earth: drag to rotate and scroll/pinch to zoom.
