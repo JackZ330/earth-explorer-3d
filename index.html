@@ -60,6 +60,7 @@ try{
  const THREE=await import('three');
  const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
 clearTimeout(window.__earthExplorerFallbackTimer);
+const bootNotice=document.querySelector('#notice');if(bootNotice&&bootNotice.textContent.includes('加载超时'))bootNotice.classList.remove('show');
 const host=document.querySelector('#scene');
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,1000);camera.position.set(0,0,5.1);
