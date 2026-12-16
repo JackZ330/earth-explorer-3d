@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#050b18"><meta name="description" content="Earth Explorer 3D - Interactive 3D globe exploration experience">
-<title>Earth Explorer 3D · v7.0</title>
+<title>Earth Explorer 3D · v8.0</title>
 <style>
 :root{color-scheme:dark;--bg:#050b18;--panel:rgba(8,19,38,.82);--line:rgba(75,170,255,.2);--cyan:#4de3ff;--blue:#398cff;--muted:#7f9bb9}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#eaf6ff}
@@ -70,6 +70,42 @@ html,body{background:#020711;color:#dff8ff}
  .orbit-reticle{width:86vw}.reticle-b{width:94vw}
 }
 @media(max-width:390px){.panel{width:56vw}.info{width:38vw}.hud-top span:nth-child(2){display:none}}
+</style><style id="v80-command-center">
+:root{--bg:#01040c;--panel:rgba(4,12,26,.91);--line:rgba(50,190,238,.34);--cyan:#69efff;--blue:#258cff;--muted:#789ab5}
+html,body{background:#01040c!important}#scene{background:radial-gradient(ellipse at 52% 47%,#0b3452 0%,#06182c 27%,#020a17 56%,#01040c 82%)!important}
+#scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.46) 100%),linear-gradient(115deg,rgba(13,104,154,.09),transparent 40%,rgba(20,91,152,.08))}
+.scan-overlay{opacity:.65;background:repeating-linear-gradient(0deg,rgba(92,207,255,.035) 0 1px,transparent 1px 5px),linear-gradient(90deg,transparent,rgba(30,151,207,.055),transparent)}
+.orbit-reticle{border-color:rgba(83,203,255,.18);box-shadow:0 0 0 14px rgba(44,155,225,.035),0 0 0 46px rgba(44,155,225,.025),0 0 100px rgba(23,150,220,.1),inset 0 0 80px rgba(28,145,220,.09)}
+.reticle-b{border-color:rgba(66,173,242,.14)}
+.topbar{height:72px;padding:0 34px;background:linear-gradient(180deg,rgba(1,6,16,.98),rgba(2,10,23,.78));border-bottom:1px solid rgba(71,192,239,.25);box-shadow:0 8px 32px #0005}
+.topbar:after{content:"";position:absolute;bottom:-1px;left:34px;width:190px;height:2px;background:linear-gradient(90deg,#5ceaff,transparent);box-shadow:0 0 15px #29cfff}
+.logo{width:42px;height:42px;border-radius:12px;border:1px solid #64eaff88;background:radial-gradient(circle at 35% 30%,#155b7c,#061a30 70%);font-size:23px;box-shadow:0 0 28px #22cfff55,inset 0 0 18px #4de3ff22}
+.brand strong{font-size:14px;letter-spacing:3.5px}.brand small{font-size:8px;letter-spacing:2.7px;color:#6ba8c9}
+.status{padding:8px 12px;border:1px solid #2d8c9d66;background:#06202b99;border-radius:3px;font:9px ui-monospace,monospace;letter-spacing:1.7px}
+.panel,.info,.detail{background:linear-gradient(145deg,rgba(5,20,39,.96),rgba(2,9,21,.94));border:1px solid rgba(69,188,231,.34);border-radius:4px;backdrop-filter:blur(22px);box-shadow:0 18px 70px #0009,inset 0 1px rgba(153,228,255,.1),0 0 24px rgba(24,143,201,.08)}
+.panel{top:94px;left:26px;width:292px;max-height:calc(100vh - 190px);padding:21px 19px 18px;border-left:2px solid #52dfff}
+.panel:before,.info:before,.hud-right:before{content:"";position:absolute;top:-1px;left:-1px;width:34px;height:2px;background:#75efff;box-shadow:0 0 12px #40dfff}
+.panel h1{font-size:23px;line-height:1.3;letter-spacing:1.4px;margin-bottom:10px}.sub{color:#88a9c3;font-size:11px;line-height:1.8}
+.eyebrow,.info-head,.hud-label{color:#65eaff;letter-spacing:2.8px;font:8px ui-monospace,monospace}
+.search{height:40px;border-radius:3px;background:rgba(1,8,19,.92);border:1px solid #24506b;font:11px ui-monospace,monospace}.search:focus{border-color:#64eaff;box-shadow:0 0 0 2px #4de3ff20,0 0 18px #1daed522}
+.section-title{font:9px ui-monospace,monospace;letter-spacing:1.7px;color:#9bbbd2;border-bottom:1px solid rgba(77,171,211,.18);padding-bottom:8px}
+.filter{border-radius:2px;font:8px ui-monospace,monospace;padding:6px 8px}.city{font-size:11px;padding:10px 9px;border-bottom:1px solid rgba(72,142,181,.14);border-radius:2px}.city span:last-child{font:9px ui-monospace,monospace;color:#63dff6}
+.toggle{border-radius:2px;font:9px ui-monospace,monospace;padding:10px 7px}.toggle.on{border-color:#319dbb;background:linear-gradient(100deg,#0b3348,#071a2d);color:#78edff}
+.info{right:26px;bottom:82px;width:252px;padding:18px 19px;border-right:2px solid #52dfff}.info-head{margin-bottom:12px}.place{font-size:19px;letter-spacing:.5px}.metric b{font:12px ui-monospace,monospace;color:#bcefff}.metric small{font:8px ui-monospace,monospace;letter-spacing:1px;color:#688eaa}
+.hud-top{top:88px;width:460px;font:8px ui-monospace,monospace;letter-spacing:1.5px;color:#7ca9c4}
+.hud-right{top:96px;right:26px;width:200px;padding:16px;border:1px solid rgba(69,188,231,.3);background:linear-gradient(145deg,rgba(4,17,34,.84),rgba(2,8,19,.74));box-shadow:0 14px 50px #0006}
+.hud-value{font:20px ui-monospace,monospace;letter-spacing:2.5px;color:#e4fbff}.hud-stat{font:8px ui-monospace,monospace}.hud-spark{height:42px}
+.hud-bottom{left:26px;right:26px;bottom:16px;min-height:49px;padding:11px 16px;border:1px solid rgba(69,188,231,.2);background:linear-gradient(90deg,rgba(3,14,29,.93),rgba(3,14,29,.62));box-shadow:0 10px 35px #0006}
+.hud-bottom small{font:7px ui-monospace,monospace;letter-spacing:1.8px}.hud-bottom b{font:9px ui-monospace,monospace;letter-spacing:1px}
+.hint{bottom:58px;font:8px ui-monospace,monospace;letter-spacing:2px;color:#7caecb}.footer{font:8px ui-monospace,monospace;letter-spacing:1.4px;color:#547c98}
+.detail{top:96px;right:26px;width:292px;padding:20px}.notice{font:10px ui-monospace,monospace}
+@media(max-width:900px) and (min-width:701px){.panel{width:245px;left:14px;padding:14px}.hud-right{right:14px;width:165px}.info{right:14px;width:205px}.hud-bottom{left:14px;right:14px;gap:14px}}
+@media(max-width:700px){.topbar{height:56px;padding:0 13px}.topbar:after{left:13px;width:130px}.logo{width:34px;height:34px;border-radius:8px;font-size:18px}.brand strong{font-size:10px;letter-spacing:2px}.brand small{font-size:6px;letter-spacing:1px}.status{font-size:7px;padding:6px 7px}
+.panel{bottom:68px;left:10px;width:min(226px,59vw);max-height:39vh;padding:11px 10px;border-left-width:2px}.panel h1{font-size:16px}.sub{font-size:9px}.eyebrow{font-size:7px}.section-title{font-size:7px}.city{font-size:9px;padding:6px}.toggle{font-size:8px;padding:6px 2px}
+.info{right:10px;bottom:68px;width:min(150px,38vw);padding:10px}.info-head{font-size:6px}.place{font-size:12px}.metric small{font-size:6px}.metric b{font-size:8px}
+.hud-top{top:62px;width:calc(100% - 24px);font-size:6px}.hud-right{display:none}.hud-bottom{left:10px;right:10px;bottom:8px;gap:8px;padding:7px 8px;min-height:38px}.hud-bottom b{font-size:6px}.hud-bottom small{font-size:5px}.hint{bottom:calc(39vh + 80px);font-size:6px;letter-spacing:.7px}
+.detail{top:auto;left:10px;right:10px;bottom:68px;width:auto;max-height:48vh;padding:13px}.orbit-reticle{width:90vw}.reticle-b{width:98vw}.footer{display:none}}
+@media(max-width:390px){.panel{width:56vw}.info{width:39vw}.hud-top span:nth-child(2){display:none}}
 </style></head>
 <body>
 <div id="scene"></div>
@@ -77,7 +113,7 @@ html,body{background:#020711;color:#dff8ff}
 <div class="hud-top"><span>GLOBAL OBSERVATION NETWORK</span><span>LAT 31°13′ N&nbsp;&nbsp; LON 121°28′ E</span><span>UPLINK <b>STABLE</b></span></div>
 <div class="hud-right"><div class="hud-label">PLANETARY STATUS</div><div class="hud-value">EARTH <em>01</em></div><div class="hud-rule"></div><div class="hud-stat"><span>ATMOSPHERE</span><b>ACTIVE</b></div><div class="hud-stat"><span>ORBITAL TRACK</span><b>LOCKED</b></div><div class="hud-stat"><span>DATA NODES</span><b>14 / 14</b></div><div class="hud-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hud-caption">LIVE TELEMETRY FEED</div></div>
 <div class="hud-bottom"><div><small>MISSION</small><b>GLOBAL CITY EXPLORATION</b></div><div><small>COORDINATE SYSTEM</small><b>WGS 84 · DECIMAL</b></div><div><small>RENDER ENGINE</small><b>THREE.JS / WEBGL</b></div><div class="hud-live"><i></i> LIVE SIMULATION</div></div>
-<header class="topbar"><div class="brand"><div class="logo">◎</div><div><strong>EARTH EXPLORER</strong><small>PLANETARY INTELLIGENCE SYSTEM · V7.0</small></div></div><div class="status"><i></i>SYSTEM ONLINE</div></header>
+<header class="topbar"><div class="brand"><div class="logo">◎</div><div><strong>EARTH EXPLORER</strong><small>PLANETARY INTELLIGENCE SYSTEM · V8.0</small></div></div><div class="status"><i></i>SYSTEM ONLINE</div></header>
 <aside class="panel">
 <div class="eyebrow">PLANETARY EXPLORATION</div><h1>探索我们的<br>蓝色星球</h1><p class="sub">交互式三维地球 · 探索城市坐标与全球地理空间</p>
 <input id="search" class="search" placeholder="搜索城市 / 拼音 / Search..." autocomplete="off">
@@ -117,7 +153,7 @@ try{
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
 }catch(error){showEngineError(error);throw error;}
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.045;controls.minDistance=2.65;controls.maxDistance=8;controls.enablePan=false;
-scene.add(new THREE.AmbientLight(0x9bbfff,1.15));const key=new THREE.DirectionalLight(0x9bdcff,2.4);key.position.set(-4,2,5);scene.add(key);const rim=new THREE.DirectionalLight(0x176dff,1.8);rim.position.set(4,-2,-4);scene.add(rim);
+scene.add(new THREE.AmbientLight(0x527da8,.72));const key=new THREE.DirectionalLight(0xc5eaff,2.85);key.position.set(-4,2.5,5);scene.add(key);const fill=new THREE.DirectionalLight(0x287fba,.72);fill.position.set(4,1,3);scene.add(fill);const rim=new THREE.DirectionalLight(0x167dff,2.25);rim.position.set(4,-2,-4);scene.add(rim);
 const earthGroup=new THREE.Group();scene.add(earthGroup);
 function makeEarthTexture(){const c=document.createElement('canvas');c.width=2048;c.height=1024;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,1024);g.addColorStop(0,'#06172f');g.addColorStop(.5,'#082c4c');g.addColorStop(1,'#030d24');x.fillStyle=g;x.fillRect(0,0,2048,1024);
 const land=[[[210,190],[290,130],[390,150],[440,220],[410,300],[360,340],[340,430],[280,390],[250,300]],[[420,450],[500,480],[530,600],[490,760],[450,850],[420,700],[390,570]],[[900,170],[1030,130],[1170,170],[1240,240],[1190,310],[1080,300],[1010,370],[920,310]],[[1030,360],[1140,350],[1210,440],[1180,600],[1110,760],[1050,660],[1010,500]],[[1280,170],[1440,130],[1580,200],[1650,300],[1570,390],[1460,350],[1380,270]],[[1480,560],[1570,530],[1630,600],[1590,700],[1510,720]]];
@@ -129,9 +165,9 @@ for(let i=0;i<900;i++){const xx=Math.random()*2048,yy=Math.random()*1024;x.fillS
  for(const [lon,lat] of lightCities){const px=(lon+180)/360*2048,py=(90-lat)/180*1024;const glow=x.createRadialGradient(px,py,1,px,py,42);glow.addColorStop(0,'rgba(255,194,104,.95)');glow.addColorStop(.18,'rgba(255,154,70,.55)');glow.addColorStop(1,'rgba(255,120,50,0)');x.fillStyle=glow;x.beginPath();x.arc(px,py,42,0,Math.PI*2);x.fill();for(let j=0;j<34;j++){const a=Math.random()*Math.PI*2,r=Math.random()*34;x.fillStyle='rgba(255,190,112,'+(Math.random()*.7+.2)+')';x.fillRect(px+Math.cos(a)*r,py+Math.sin(a)*r,1.5,1.5)}}
  x.globalCompositeOperation='source-over';
 const n=x.createLinearGradient(0,0,0,1024);n.addColorStop(0,'rgba(1,9,30,.5)');n.addColorStop(.25,'transparent');n.addColorStop(.75,'transparent');n.addColorStop(1,'rgba(1,9,30,.5)');x.fillStyle=n;x.fillRect(0,0,2048,1024);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
-const earth=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),new THREE.MeshPhongMaterial({map:makeEarthTexture(),shininess:18,specular:0x244d77}));earthGroup.add(earth);
+const earth=new THREE.Mesh(new THREE.SphereGeometry(1,144,96),new THREE.MeshPhongMaterial({map:makeEarthTexture(),shininess:34,specular:0x4c91bd,emissive:0x06182a,emissiveIntensity:.22}));earthGroup.add(earth);const orbitA=new THREE.Mesh(new THREE.TorusGeometry(1.34,.0018,8,240),new THREE.MeshBasicMaterial({color:0x42cfff,transparent:true,opacity:.32,blending:THREE.AdditiveBlending}));orbitA.rotation.set(.82,.25,.12);earthGroup.add(orbitA);const orbitB=new THREE.Mesh(new THREE.TorusGeometry(1.43,.0011,8,240),new THREE.MeshBasicMaterial({color:0x287fc8,transparent:true,opacity:.22,blending:THREE.AdditiveBlending}));orbitB.rotation.set(1.18,-.55,.38);earthGroup.add(orbitB);const orbitNode=new THREE.Mesh(new THREE.SphereGeometry(.018,12,12),new THREE.MeshBasicMaterial({color:0x9af6ff}));orbitNode.position.set(1.34,0,0);orbitA.add(orbitNode);
 const cloudCanvas=document.createElement('canvas');cloudCanvas.width=1024;cloudCanvas.height=512;const cx=cloudCanvas.getContext('2d');for(let i=0;i<1100;i++){cx.fillStyle='rgba(230,245,255,'+(Math.random()*.22)+')';cx.beginPath();cx.ellipse(Math.random()*1024,Math.random()*512,Math.random()*24+4,Math.random()*7+2,Math.random(),0,Math.PI*2);cx.fill()}const cloudTex=new THREE.CanvasTexture(cloudCanvas);
-const clouds=new THREE.Mesh(new THREE.SphereGeometry(1.012,72,48),new THREE.MeshPhongMaterial({map:cloudTex,transparent:true,opacity:.38,depthWrite:false}));earthGroup.add(clouds);
+const clouds=new THREE.Mesh(new THREE.SphereGeometry(1.014,112,72),new THREE.MeshPhongMaterial({map:cloudTex,transparent:true,opacity:.46,depthWrite:false,color:0xc8eaff}));earthGroup.add(clouds);const cloudVeil=new THREE.Mesh(new THREE.SphereGeometry(1.021,96,64),new THREE.MeshBasicMaterial({color:0x5cb9e8,transparent:true,opacity:.045,side:THREE.FrontSide,depthWrite:false}));earthGroup.add(cloudVeil);
 const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(1.075,72,48),new THREE.ShaderMaterial({vertexShader:'varying vec3 vNormal; varying vec3 vView; void main(){vNormal=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.0);vView=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',fragmentShader:'varying vec3 vNormal; varying vec3 vView; void main(){float i=pow(0.68-dot(vNormal,vView),3.0);gl_FragColor=vec4(0.12,0.55,1.0,1.0)*i*0.85;}',blending:THREE.AdditiveBlending,side:THREE.BackSide,transparent:true,depthWrite:false}));earthGroup.add(atmosphere);
 const starsGeo=new THREE.BufferGeometry(),starPos=[];for(let i=0;i<1800;i++){const r=45;starPos.push((Math.random()-.5)*r,(Math.random()-.5)*r,(Math.random()-.5)*r)}starsGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));scene.add(new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0x8fcaff,size:.025,transparent:true,opacity:.75})));
 // 城市数据：人口为近似都市区/城市群量级，年份与统计口径因城市而异，供展示参考。
@@ -222,7 +258,7 @@ function choose(i){selected=i;const c=cities[i];document.querySelector('#place')
 function renderCities(){const q=search.value.trim().toLowerCase();list.innerHTML='';let n=0;cities.forEach((c,i)=>{const hay=[c.name,c.en,c.pinyin,c.initials,c.country,c.continent].join(' ').toLowerCase();if((q&&!hay.includes(q))||(activeContinent!=='全部'&&c.continent!==activeContinent))return;n++;const b=document.createElement('button');b.className='city'+(selected===i?' active':'');b.dataset.index=i;b.innerHTML='<span>'+c.name+' <small style="color:#7897b4"> / '+c.en+'</small></span><span>'+(favorites.includes(c.id)?'★ ':'')+(visited.includes(c.id)?'✓':'↗')+'</span>';b.addEventListener('click',()=>choose(i));list.appendChild(b)});if(!n)list.innerHTML='<div class="empty">没有找到匹配城市</div>';document.querySelector('#cityCount').textContent=String(n).padStart(2,'0')}
 search.addEventListener('input',renderCities);renderCities();
 const flags={rotation:true,clouds:true,atmosphere:true,markers:true,grid:false,routes:false};document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.toggle;flags[k]=!flags[k];b.classList.toggle('on',flags[k]);if(k==='clouds')clouds.visible=flags[k];if(k==='atmosphere')atmosphere.visible=flags[k];if(k==='markers')markerGroup.visible=flags[k];if(k==='grid')gridGroup.visible=flags[k];if(k==='routes')routeGroup.visible=flags[k]}));
-let clock=0;function animate(){requestAnimationFrame(animate);clock+=.01;if(flags.rotation)earthGroup.rotation.y+=.0009;if(flags.clouds)clouds.rotation.y+=.00018;markerObjects.forEach((m,i)=>{const s=1+Math.sin(clock*2+i)*.18;m.ring.scale.setScalar(s)});controls.update();renderer.render(scene,camera)}animate();
+let clock=0;function animate(){requestAnimationFrame(animate);clock+=.01;if(flags.rotation)earthGroup.rotation.y+=.0009;if(flags.clouds){clouds.rotation.y+=.00022;cloudVeil.rotation.y+=.00014;}orbitA.rotation.y+=.00035;orbitB.rotation.y-=.00019;markerObjects.forEach((m,i)=>{const s=1+Math.sin(clock*2+i)*.18;m.ring.scale.setScalar(s)});controls.update();renderer.render(scene,camera)}animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
 toast('提示：可点击地球城市标记或列表查看详情；收藏与打卡使用稳定城市 ID。');
 }catch(error){showEngineError(error);}
