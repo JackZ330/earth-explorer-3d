@@ -1,40 +1,45 @@
-# Earth Explorer 3D · v5.0
+# Earth Explorer 3D · v6.0
 
-A responsive, interactive 3D globe exploration experience built with Three.js.
+一个基于 Three.js 的纯静态交互式 3D 地球探索项目，适合作为计算机相关专业课程作品展示。
 
-## Live deployment
+## 在线体验
 
-- Production (Vercel): https://earth-explorer-3d-blue.vercel.app
-- Deployment URL: https://earth-explorer-3d-e1vpb777x-jackz330.vercel.app
-- Platform: Vercel (Hobby plan), framework preset **Other** (pure static site), branch `main`; every push to `main` triggers a new production deployment.
-- Project: `earth-explorer-3d` under the `jackz330` account. First production deployment is Ready on commit `7a19c68`.
-- Note: `*.vercel.app` domains may be unreachable on some mainland China networks. If the page cannot be opened, bind a custom domain in Vercel Domains settings, or run the project locally as described below.
+- Vercel: https://earth-explorer-3d-blue.vercel.app
 
-## Features
+## v6.0 更新内容
 
-- Interactive 3D Earth: drag to rotate and scroll/pinch to zoom.
-- Searchable featured cities with latitude and longitude telemetry.
-- Animated city markers, cloud layer, atmospheric glow and star field.
-- Optional latitude/longitude grid and global route arcs.
-- Display controls for rotation, clouds, atmosphere, markers, grid and routes.
-- Responsive dark sci-fi interface for desktop and mobile.
+- 城市详情：点击城市可查看国家、大洲、简介和人口参考信息。
+- 城市收藏与探索记录：收藏（想去）和已探索（打卡）分开保存，使用浏览器 localStorage。
+- 大洲筛选：支持全部、亚洲、欧洲、非洲、北美洲、南美洲和大洋洲。
+- 搜索增强：支持中文城市名、英文名、预设拼音、拼音首字母、国家和大洲检索。
+- 空结果提示、收藏/打卡状态标识、首次操作提示。
+- 手机端详情面板改为底部抽屉式布局。
+- 保留原有 14 个城市的经纬度、地球/云层程序化贴图、星空、大气辉光、经纬网格、航线和六个显示开关。
 
-## Run locally
+## 城市人口说明
 
-This project uses ES modules and loads Three.js from jsDelivr. Run it through a local web server (do not open the HTML directly as a file).
+人口字段为展示用近似参考值，按城市行政区、都市区或城市群等不同口径整理，页面会同时显示年份与统计范围提示。不同城市之间不应直接视为同一统计口径的精确比较。
+
+## 本地运行
+
+项目无需 npm、构建工具或后端。需要通过本地 HTTP 服务打开（不要直接双击 HTML 文件）：
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit http://localhost:8000 in your browser.
+浏览器访问 http://localhost:8000。
 
-## Tech
+## 技术栈
 
-- HTML, CSS, JavaScript
-- Three.js 0.160.0
+- 原生 HTML / CSS / JavaScript
+- Three.js 0.160.0（jsDelivr CDN）
 - OrbitControls
+- localStorage（仅用于本地收藏与探索记录）
 
-## Notes
+## 兼容性与已知限制
 
-The globe texture and cloud layer are generated procedurally in the browser. An internet connection is required to load the Three.js modules from the CDN.
+- 首次加载 Three.js 需要网络连接和 jsDelivr CDN 可访问。
+- 城市底图为程序化示意纹理，并非精确卫星影像或专业地理边界数据。
+- 收藏与探索记录保存在当前浏览器/设备；清理站点数据或更换浏览器后不会自动同步。
+- 人口数字是近似展示信息，不构成实时人口统计。
