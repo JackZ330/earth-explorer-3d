@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#050b18"><meta name="description" content="Earth Explorer 3D - Interactive 3D globe exploration experience">
-<title>Earth Explorer 3D · v6.0</title>
+<title>Earth Explorer 3D · v6.1</title>
 <style>
 :root{color-scheme:dark;--bg:#050b18;--panel:rgba(8,19,38,.82);--line:rgba(75,170,255,.2);--cyan:#4de3ff;--blue:#398cff;--muted:#7f9bb9}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#eaf6ff}
@@ -30,7 +30,7 @@
 </style></head>
 <body>
 <div id="scene"></div>
-<header class="topbar"><div class="brand"><div class="logo">◎</div><div><strong>EARTH EXPLORER</strong><small>INTERACTIVE 3D ATLAS · V6.0</small></div></div><div class="status"><i></i>SYSTEM ONLINE</div></header>
+<header class="topbar"><div class="brand"><div class="logo">◎</div><div><strong>EARTH EXPLORER</strong><small>INTERACTIVE 3D ATLAS · V6.1</small></div></div><div class="status"><i></i>SYSTEM ONLINE</div></header>
 <aside class="panel">
 <div class="eyebrow">PLANETARY EXPLORATION</div><h1>探索我们的<br>蓝色星球</h1><p class="sub">交互式三维地球 · 探索城市坐标与全球地理空间</p>
 <input id="search" class="search" placeholder="搜索城市 / 拼音 / Search..." autocomplete="off">
@@ -44,13 +44,31 @@
 <div class="info"><div class="info-head">LOCATION TELEMETRY</div><div class="place" id="place">地球 · Earth</div><div class="metrics"><div class="metric"><small>LATITUDE</small><b id="lat">0.000°</b></div><div class="metric"><small>LONGITUDE</small><b id="lng">0.000°</b></div><div class="metric"><small>PLANET</small><b>EARTH</b></div><div class="metric"><small>DIAMETER</small><b>12,742 km</b></div></div></div>
 <div class="footer">EARTH EXPLORER 3D / BUILT FOR DISCOVERY</div>
 <section class="detail" id="detail" aria-live="polite"><button class="detail-close" id="detailClose" aria-label="关闭">×</button><div class="eyebrow">CITY PROFILE</div><h2 id="detailName">城市详情</h2><div class="meta" id="detailMeta"></div><p id="detailDescription"></p><div class="population" id="detailPopulation"></div><div class="detail-actions"><button class="mini" id="favoriteBtn">☆ 收藏</button><button class="mini" id="visitedBtn">✓ 标记已探索</button></div></section><div class="notice" id="notice"></div>
+<script>
+window.__earthExplorerFallbackTimer=setTimeout(()=>{
+ const box=document.querySelector('#notice');
+ if(box&&!box.classList.contains('show')){box.textContent='3D 引擎加载超时，请检查网络后刷新页面。';box.classList.add('show');}
+},15000);
+</script>
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+clearTimeout(window.__earthExplorerFallbackTimer);
+const showEngineError=(detail)=>{
+ const box=document.querySelector('#notice');
+ if(box){box.textContent='3D 引擎加载失败，请检查网络或浏览器 WebGL 支持后刷新页面。';box.classList.add('show');}
+ console.error('Earth Explorer 3D initialization failed:',detail);
+};
+try{
+ const THREE=await import('three');
+ const {OrbitControls}=await import('three/addons/controls/OrbitControls.js');
+clearTimeout(window.__earthExplorerFallbackTimer);
 const host=document.querySelector('#scene');
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,1000);camera.position.set(0,0,5.1);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+let renderer;
+try{
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+}catch(error){showEngineError(error);throw error;}
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.045;controls.minDistance=2.65;controls.maxDistance=8;controls.enablePan=false;
 scene.add(new THREE.AmbientLight(0x9bbfff,1.15));const key=new THREE.DirectionalLight(0x9bdcff,2.4);key.position.set(-4,2,5);scene.add(key);const rim=new THREE.DirectionalLight(0x176dff,1.8);rim.position.set(4,-2,-4);scene.add(rim);
 const earthGroup=new THREE.Group();scene.add(earthGroup);
@@ -66,20 +84,20 @@ const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(1.075,72,48),new THREE.
 const starsGeo=new THREE.BufferGeometry(),starPos=[];for(let i=0;i<1800;i++){const r=45;starPos.push((Math.random()-.5)*r,(Math.random()-.5)*r,(Math.random()-.5)*r)}starsGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));scene.add(new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0x8fcaff,size:.025,transparent:true,opacity:.75})));
 // 城市数据：人口为近似都市区/城市群量级，年份与统计口径因城市而异，供展示参考。
 const cities=[
-{name:'北京',en:'Beijing',lat:39.9042,lon:116.4074,country:'中国',continent:'亚洲',desc:'中国首都，拥有悠久历史与丰富的文化遗产，也是重要的政治、文化和科技中心。',population:'约 2,180 万',year:'约2023',scope:'常住人口',pinyin:'beijing',initials:'bj'},
-{name:'上海',en:'Shanghai',lat:31.2304,lon:121.4737,country:'中国',continent:'亚洲',desc:'中国重要的国际金融、贸易、航运和科技创新中心。',population:'约 2,480 万',year:'约2023',scope:'常住人口',pinyin:'shanghai',initials:'sh'},
-{name:'东京',en:'Tokyo',lat:35.6762,lon:139.6503,country:'日本',continent:'亚洲',desc:'日本首都及核心都市圈，融合现代产业、传统文化与密集城市交通。',population:'约 1,400 万',year:'约2023',scope:'东京都人口',pinyin:'dongjing',initials:'dj'},
-{name:'新加坡',en:'Singapore',lat:1.3521,lon:103.8198,country:'新加坡',continent:'亚洲',desc:'东南亚城市国家，是全球重要的港口、金融与航空枢纽。',population:'约 592 万',year:'约2023',scope:'全国人口',pinyin:'xinjiapo',initials:'xjp'},
-{name:'孟买',en:'Mumbai',lat:19.076,lon:72.8777,country:'印度',continent:'亚洲',desc:'印度西海岸重要港口，也是印度金融、商业与电影产业中心。',population:'约 2,100 万',year:'约2023',scope:'都市区估算',pinyin:'mengmai',initials:'mm'},
-{name:'迪拜',en:'Dubai',lat:25.2048,lon:55.2708,country:'阿联酋',continent:'亚洲',desc:'阿联酋重要国际贸易、航空、旅游与商业中心。',population:'约 360 万',year:'约2023',scope:'酋长国人口',pinyin:'dibai',initials:'db'},
-{name:'伦敦',en:'London',lat:51.5072,lon:-.1276,country:'英国',continent:'欧洲',desc:'英国首都，世界级金融、文化、教育和创意产业中心。',population:'约 890 万',year:'约2023',scope:'大伦敦地区',pinyin:'lundun',initials:'ld'},
-{name:'巴黎',en:'Paris',lat:48.8566,lon:2.3522,country:'法国',continent:'欧洲',desc:'法国首都，以艺术、时尚、历史建筑和国际旅游闻名。',population:'约 210 万',year:'约2023',scope:'巴黎市行政区',pinyin:'bali',initials:'bl'},
-{name:'纽约',en:'New York',lat:40.7128,lon:-74.006,country:'美国',continent:'北美洲',desc:'美国最大城市之一，是全球金融、媒体、文化与国际交流中心。',population:'约 830 万',year:'约2023',scope:'纽约市行政区',pinyin:'niuyue',initials:'ny'},
-{name:'洛杉矶',en:'Los Angeles',lat:34.0522,lon:-118.2437,country:'美国',continent:'北美洲',desc:'美国西海岸重要城市，以影视娱乐、创意产业和多元文化著称。',population:'约 380 万',year:'约2023',scope:'洛杉矶市行政区',pinyin:'luoshanji',initials:'lsj'},
-{name:'圣保罗',en:'São Paulo',lat:-23.5505,lon:-46.6333,country:'巴西',continent:'南美洲',desc:'巴西最大城市及重要经济中心，拥有高度多元的文化与产业。',population:'约 1,140 万',year:'约2022',scope:'圣保罗市行政区',pinyin:'shengbaoluo',initials:'sbl'},
-{name:'开罗',en:'Cairo',lat:30.0444,lon:31.2357,country:'埃及',continent:'非洲',desc:'埃及首都，尼罗河沿岸的重要历史文化、交通与经济中心。',population:'约 1,000 万',year:'约2023',scope:'开罗省人口量级',pinyin:'kailuo',initials:'kl'},
-{name:'悉尼',en:'Sydney',lat:-33.8688,lon:151.2093,country:'澳大利亚',continent:'大洋洲',desc:'澳大利亚重要港口与经济文化中心，以海湾、歌剧院和多元社区闻名。',population:'约 530 万',year:'约2023',scope:'大悉尼地区',pinyin:'xini',initials:'xn'},
-{name:'开普敦',en:'Cape Town',lat:-33.9249,lon:18.4241,country:'南非',continent:'非洲',desc:'南非立法首都，坐落于桌山与大西洋之间，是重要旅游和文化城市。',population:'约 480 万',year:'约2023',scope:'都市区估算',pinyin:'kaipudun',initials:'kpd'}
+{name:'北京',en:'Beijing',id:'beijing',lat:39.9042,lon:116.4074,country:'中国',continent:'亚洲',desc:'中国首都，拥有悠久历史与丰富的文化遗产，也是重要的政治、文化和科技中心。',population:'约 2,180 万',year:'约2023',scope:'常住人口',pinyin:'beijing',initials:'bj'},
+{name:'上海',en:'Shanghai',id:'shanghai',lat:31.2304,lon:121.4737,country:'中国',continent:'亚洲',desc:'中国重要的国际金融、贸易、航运和科技创新中心。',population:'约 2,480 万',year:'约2023',scope:'常住人口',pinyin:'shanghai',initials:'sh'},
+{name:'东京',en:'Tokyo',id:'tokyo',lat:35.6762,lon:139.6503,country:'日本',continent:'亚洲',desc:'日本首都及核心都市圈，融合现代产业、传统文化与密集城市交通。',population:'约 1,400 万',year:'约2023',scope:'东京都人口',pinyin:'dongjing',initials:'dj'},
+{name:'新加坡',en:'Singapore',id:'singapore',lat:1.3521,lon:103.8198,country:'新加坡',continent:'亚洲',desc:'东南亚城市国家，是全球重要的港口、金融与航空枢纽。',population:'约 592 万',year:'约2023',scope:'全国人口',pinyin:'xinjiapo',initials:'xjp'},
+{name:'孟买',en:'Mumbai',id:'mumbai',lat:19.076,lon:72.8777,country:'印度',continent:'亚洲',desc:'印度西海岸重要港口，也是印度金融、商业与电影产业中心。',population:'约 2,100 万',year:'约2023',scope:'都市区估算',pinyin:'mengmai',initials:'mm'},
+{name:'迪拜',en:'Dubai',id:'dubai',lat:25.2048,lon:55.2708,country:'阿联酋',continent:'亚洲',desc:'阿联酋重要国际贸易、航空、旅游与商业中心。',population:'约 360 万',year:'约2023',scope:'酋长国人口',pinyin:'dibai',initials:'db'},
+{name:'伦敦',en:'London',id:'london',lat:51.5072,lon:-.1276,country:'英国',continent:'欧洲',desc:'英国首都，世界级金融、文化、教育和创意产业中心。',population:'约 890 万',year:'约2023',scope:'大伦敦地区',pinyin:'lundun',initials:'ld'},
+{name:'巴黎',en:'Paris',id:'paris',lat:48.8566,lon:2.3522,country:'法国',continent:'欧洲',desc:'法国首都，以艺术、时尚、历史建筑和国际旅游闻名。',population:'约 210 万',year:'约2023',scope:'巴黎市行政区',pinyin:'bali',initials:'bl'},
+{name:'纽约',en:'New York',id:'new-york',lat:40.7128,lon:-74.006,country:'美国',continent:'北美洲',desc:'美国最大城市之一，是全球金融、媒体、文化与国际交流中心。',population:'约 830 万',year:'约2023',scope:'纽约市行政区',pinyin:'niuyue',initials:'ny'},
+{name:'洛杉矶',en:'Los Angeles',id:'los-angeles',lat:34.0522,lon:-118.2437,country:'美国',continent:'北美洲',desc:'美国西海岸重要城市，以影视娱乐、创意产业和多元文化著称。',population:'约 380 万',year:'约2023',scope:'洛杉矶市行政区',pinyin:'luoshanji',initials:'lsj'},
+{name:'圣保罗',en:'São Paulo',id:'sao-paulo',lat:-23.5505,lon:-46.6333,country:'巴西',continent:'南美洲',desc:'巴西最大城市及重要经济中心，拥有高度多元的文化与产业。',population:'约 1,140 万',year:'约2022',scope:'圣保罗市行政区',pinyin:'shengbaoluo',initials:'sbl'},
+{name:'开罗',en:'Cairo',id:'cairo',lat:30.0444,lon:31.2357,country:'埃及',continent:'非洲',desc:'埃及首都，尼罗河沿岸的重要历史文化、交通与经济中心。',population:'约 1,000 万',year:'约2023',scope:'开罗省人口量级',pinyin:'kailuo',initials:'kl'},
+{name:'悉尼',en:'Sydney',id:'sydney',lat:-33.8688,lon:151.2093,country:'澳大利亚',continent:'大洋洲',desc:'澳大利亚重要港口与经济文化中心，以海湾、歌剧院和多元社区闻名。',population:'约 530 万',year:'约2023',scope:'大悉尼地区',pinyin:'xini',initials:'xn'},
+{name:'开普敦',en:'Cape Town',id:'cape-town',lat:-33.9249,lon:18.4241,country:'南非',continent:'非洲',desc:'南非立法首都，坐落于桌山与大西洋之间，是重要旅游和文化城市。',population:'约 480 万',year:'约2023',scope:'都市区估算',pinyin:'kaipudun',initials:'kpd'}
 ];
 function pos(lat,lon,r=1.018){const a=(90-lat)*Math.PI/180,b=(lon+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(a)*Math.cos(b),r*Math.cos(a),r*Math.sin(a)*Math.sin(b))}
 const markerGroup=new THREE.Group();earthGroup.add(markerGroup);const markerObjects=[];
@@ -87,24 +105,73 @@ cities.forEach((c,i)=>{const p=pos(c.lat,c.lon);const dot=new THREE.Mesh(new THR
 const gridGroup=new THREE.Group();earthGroup.add(gridGroup);const gridMat=new THREE.LineBasicMaterial({color:0x54baff,transparent:true,opacity:.23});for(let lat=-75;lat<=75;lat+=15){const pts=[];for(let lon=-180;lon<=180;lon+=3)pts.push(pos(lat,lon,1.003));gridGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),gridMat))}for(let lon=-180;lon<180;lon+=15){const pts=[];for(let lat=-90;lat<=90;lat+=3)pts.push(pos(lat,lon,1.003));gridGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),gridMat))}
 const routeGroup=new THREE.Group();earthGroup.add(routeGroup);function addRoute(a,b){const p1=pos(a.lat,a.lon,1.012),p2=pos(b.lat,b.lon,1.012),mid=p1.clone().add(p2).multiplyScalar(.5).normalize().multiplyScalar(1.32);const curve=new THREE.QuadraticBezierCurve3(p1,mid,p2);routeGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(64)),new THREE.LineBasicMaterial({color:0x36cfff,transparent:true,opacity:.65})))}
 [[0,2],[0,6],[6,8],[2,3],[8,9],[3,12],[5,6],[7,8]].forEach(([a,b])=>addRoute(cities[a],cities[b]));
+// 城市标记拾取：小幅点击才触发选择，拖动地球不会误选。
+const raycaster=new THREE.Raycaster(),pointerNdc=new THREE.Vector2();
+let pointerDown=null,hoveredMarker=null;
+function markerHit(event){
+ const rect=renderer.domElement.getBoundingClientRect();
+ pointerNdc.x=((event.clientX-rect.left)/rect.width)*2-1;
+ pointerNdc.y=-((event.clientY-rect.top)/rect.height)*2+1;
+ raycaster.setFromCamera(pointerNdc,camera);
+ const hits=raycaster.intersectObjects(markerObjects.flatMap(item=>[item.dot,item.ring]),false);
+ if(!hits.length)return null;
+ const object=hits[0].object;
+ return markerObjects.find(item=>item.dot===object||item.ring===object)||null;
+}
+function setHoveredMarker(next){
+ if(hoveredMarker===next)return;
+ if(hoveredMarker){hoveredMarker.ring.material.color.setHex(0x4de3ff);hoveredMarker.ring.material.opacity=.8;}
+ hoveredMarker=next;
+ if(hoveredMarker){hoveredMarker.ring.material.color.setHex(0xffffff);hoveredMarker.ring.material.opacity=1;}
+ renderer.domElement.style.cursor=hoveredMarker?'pointer':'grab';
+}
+renderer.domElement.style.cursor='grab';
+renderer.domElement.addEventListener('pointerdown',event=>{pointerDown={id:event.pointerId,x:event.clientX,y:event.clientY,moved:false,time:performance.now()};});
+renderer.domElement.addEventListener('pointermove',event=>{
+ if(pointerDown&&pointerDown.id===event.pointerId&&Math.hypot(event.clientX-pointerDown.x,event.clientY-pointerDown.y)>5)pointerDown.moved=true;
+ if(event.pointerType==='mouse'&&!pointerDown){setHoveredMarker(flags.markers?markerHit(event):null);}
+});
+renderer.domElement.addEventListener('pointerup',event=>{
+ if(!pointerDown||pointerDown.id!==event.pointerId)return;
+ const down=pointerDown;pointerDown=null;
+ const distance=Math.hypot(event.clientX-down.x,event.clientY-down.y);
+ if(!down.moved&&distance<=5&&performance.now()-down.time<900&&flags.markers){
+  const hit=markerHit(event);
+  if(hit)choose(cities.indexOf(hit.city));
+ }
+ if(event.pointerType==='mouse')setHoveredMarker(flags.markers?markerHit(event):null);
+});
+renderer.domElement.addEventListener('pointercancel',()=>{pointerDown=null;setHoveredMarker(null);});
 const list=document.querySelector('#cities'),search=document.querySelector('#search');let selected=-1,activeContinent='全部';
 const $=s=>document.querySelector(s);const detail=$('#detail'),notice=$('#notice');
 function safeLoad(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return []}}
 function safeSave(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){notice.textContent='浏览器本地存储不可用：本次会话状态可能无法保留';notice.classList.add('show');return false}}
-let favorites=safeLoad('earthExplorerFavoritesV6'),visited=safeLoad('earthExplorerVisitedV6');
+function loadCityIds(key){
+ const raw=safeLoad(key);
+ const ids=Array.isArray(raw)?raw.map(value=>{
+  if(typeof value==='number')return cities[value]?.id||null;
+  const normalized=String(value).trim().toLowerCase();
+  return cities.find(city=>city.id===normalized||city.en.toLowerCase()===normalized)?.id||null;
+ }).filter(Boolean):[];
+ const unique=[...new Set(ids)];
+ if(JSON.stringify(raw)!==JSON.stringify(unique))safeSave(key,unique);
+ return unique;
+}
+let favorites=loadCityIds('earthExplorerFavoritesV6'),visited=loadCityIds('earthExplorerVisitedV6');
 function toast(msg){notice.textContent=msg;notice.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>notice.classList.remove('show'),2600)}
-function updateCollection(){const box=$('#collection'),all=[...new Set([...favorites,...visited])];$('#collectionCount').textContent=all.length;if(!all.length){box.textContent='尚未收藏或探索城市';return}box.innerHTML=all.map(id=>{const c=cities[id];return c?'<span>'+c.name+'</span> '+(favorites.includes(id)?'★':'')+(visited.includes(id)?' ✓':'')+' <button data-open="'+id+'">查看</button><br>':''}).join('');box.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.open))))}
-function updateDetail(){if(selected<0)return;const c=cities[selected];$('#detailName').textContent=c.name;$('#detailMeta').textContent=c.country+' · '+c.continent+' · '+c.en;$('#detailDescription').textContent=c.desc;$('#detailPopulation').textContent='人口参考：'+c.population+'（'+c.year+'，'+c.scope+'；不同城市统计口径不完全一致）';$('#favoriteBtn').textContent=favorites.includes(selected)?'★ 已收藏':'☆ 收藏城市';$('#visitedBtn').textContent=visited.includes(selected)?'✓ 已探索':'＋ 标记已探索';$('#favoriteBtn').classList.toggle('saved',favorites.includes(selected));$('#visitedBtn').classList.toggle('saved',visited.includes(selected));detail.classList.add('show')}
+function updateCollection(){const box=$('#collection'),all=[...new Set([...favorites,...visited])];$('#collectionCount').textContent=all.length;if(!all.length){box.textContent='尚未收藏或探索城市';return}box.innerHTML=all.map(id=>{const c=cities.find(city=>city.id===id);return c?'<span>'+c.name+'</span> '+(favorites.includes(id)?'★':'')+(visited.includes(id)?' ✓':'')+' <button data-open="'+id+'">查看</button><br>':''}).join('');box.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>choose(cities.findIndex(city=>city.id===b.dataset.open))))}
+function updateDetail(){if(selected<0)return;const c=cities[selected];$('#detailName').textContent=c.name;$('#detailMeta').textContent=c.country+' · '+c.continent+' · '+c.en;$('#detailDescription').textContent=c.desc;$('#detailPopulation').textContent='人口参考：'+c.population+'（'+c.year+'，'+c.scope+'；不同城市统计口径不完全一致）';$('#favoriteBtn').textContent=favorites.includes(cities[selected].id)?'★ 已收藏':'☆ 收藏城市';$('#visitedBtn').textContent=visited.includes(cities[selected].id)?'✓ 已探索':'＋ 标记已探索';$('#favoriteBtn').classList.toggle('saved',favorites.includes(cities[selected].id));$('#visitedBtn').classList.toggle('saved',visited.includes(cities[selected].id));detail.classList.add('show')}
 $('#detailClose').addEventListener('click',()=>detail.classList.remove('show'));
-$('#favoriteBtn').addEventListener('click',()=>{if(selected<0)return;favorites=favorites.includes(selected)?favorites.filter(x=>x!==selected):[...favorites,selected];safeSave('earthExplorerFavoritesV6',favorites);updateDetail();updateCollection();renderCities()});
-$('#visitedBtn').addEventListener('click',()=>{if(selected<0)return;visited=visited.includes(selected)?visited.filter(x=>x!==selected):[...visited,selected];safeSave('earthExplorerVisitedV6',visited);updateDetail();updateCollection();renderCities()});
+$('#favoriteBtn').addEventListener('click',()=>{if(selected<0)return;const id=cities[selected].id;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];safeSave('earthExplorerFavoritesV6',favorites);updateDetail();updateCollection();renderCities()});
+$('#visitedBtn').addEventListener('click',()=>{if(selected<0)return;const id=cities[selected].id;visited=visited.includes(id)?visited.filter(x=>x!==id):[...visited,id];safeSave('earthExplorerVisitedV6',visited);updateDetail();updateCollection();renderCities()});
 document.querySelectorAll('[data-continent]').forEach(b=>b.addEventListener('click',()=>{activeContinent=b.dataset.continent;document.querySelectorAll('[data-continent]').forEach(x=>x.classList.toggle('active',x===b));renderCities()}));
 updateCollection();
 function choose(i){selected=i;const c=cities[i];document.querySelector('#place').textContent=c.name+' · '+c.en;document.querySelector('#lat').textContent=c.lat.toFixed(3)+'°';document.querySelector('#lng').textContent=c.lon.toFixed(3)+'°';[...list.children].forEach(el=>el.classList.toggle('active',Number(el.dataset.index)===i));updateDetail();const p=pos(c.lat,c.lon,1);const target=p.clone().multiplyScalar(3.15);const start=camera.position.clone();let t=0;function move(){t=Math.min(1,t+.035);camera.position.lerpVectors(start,target,t);controls.target.set(0,0,0);if(t<1)requestAnimationFrame(move)}move()}
-function renderCities(){const q=search.value.trim().toLowerCase();list.innerHTML='';let n=0;cities.forEach((c,i)=>{const hay=[c.name,c.en,c.pinyin,c.initials,c.country,c.continent].join(' ').toLowerCase();if((q&&!hay.includes(q))||(activeContinent!=='全部'&&c.continent!==activeContinent))return;n++;const b=document.createElement('button');b.className='city'+(selected===i?' active':'');b.dataset.index=i;b.innerHTML='<span>'+c.name+' <small style="color:#7897b4"> / '+c.en+'</small></span><span>'+(favorites.includes(i)?'★ ':'')+(visited.includes(i)?'✓':'↗')+'</span>';b.addEventListener('click',()=>choose(i));list.appendChild(b)});if(!n)list.innerHTML='<div class="empty">没有找到匹配城市</div>';document.querySelector('#cityCount').textContent=String(n).padStart(2,'0')}
+function renderCities(){const q=search.value.trim().toLowerCase();list.innerHTML='';let n=0;cities.forEach((c,i)=>{const hay=[c.name,c.en,c.pinyin,c.initials,c.country,c.continent].join(' ').toLowerCase();if((q&&!hay.includes(q))||(activeContinent!=='全部'&&c.continent!==activeContinent))return;n++;const b=document.createElement('button');b.className='city'+(selected===i?' active':'');b.dataset.index=i;b.innerHTML='<span>'+c.name+' <small style="color:#7897b4"> / '+c.en+'</small></span><span>'+(favorites.includes(c.id)?'★ ':'')+(visited.includes(c.id)?'✓':'↗')+'</span>';b.addEventListener('click',()=>choose(i));list.appendChild(b)});if(!n)list.innerHTML='<div class="empty">没有找到匹配城市</div>';document.querySelector('#cityCount').textContent=String(n).padStart(2,'0')}
 search.addEventListener('input',renderCities);renderCities();
 const flags={rotation:true,clouds:true,atmosphere:true,markers:true,grid:false,routes:false};document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.toggle;flags[k]=!flags[k];b.classList.toggle('on',flags[k]);if(k==='clouds')clouds.visible=flags[k];if(k==='atmosphere')atmosphere.visible=flags[k];if(k==='markers')markerGroup.visible=flags[k];if(k==='grid')gridGroup.visible=flags[k];if(k==='routes')routeGroup.visible=flags[k]}));
 let clock=0;function animate(){requestAnimationFrame(animate);clock+=.01;if(flags.rotation)earthGroup.rotation.y+=.0009;if(flags.clouds)clouds.rotation.y+=.00018;markerObjects.forEach((m,i)=>{const s=1+Math.sin(clock*2+i)*.18;m.ring.scale.setScalar(s)});controls.update();renderer.render(scene,camera)}animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
-toast('提示：选择城市查看详情，可收藏或标记已探索；搜索支持拼音与首字母。');
+toast('提示：可点击地球城市标记或列表查看详情；收藏与打卡使用稳定城市 ID。');
+}catch(error){showEngineError(error);}
 </script></body></html>
