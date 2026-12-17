@@ -1,13 +1,9 @@
 name: Vendor Earth texture assets
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "index.html"
-      - "README.md"
-      - ".github/workflows/vendor-earth-textures.yml"
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -30,13 +26,12 @@ jobs:
               --output "assets/$file"
             test -s "assets/$file"
           done
-      - name: Commit vendored assets
+      - name: Commit assets and remove one-time vendor workflow
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/
-          if ! git diff --cached --quiet; then
-            git commit -m "Vendor Earth texture assets for offline static hosting"
-            git push
-          fi
+          git rm .github/workflows/vendor-earth-textures.yml
+          git commit -m "Vendor Earth texture assets for static hosting"
+          git push
