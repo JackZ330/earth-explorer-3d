@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#050b18"><meta name="description" content="Earth Explorer 3D - Interactive 3D globe exploration experience">
-<title>Earth Explorer 3D · v9.1</title>
+<title>Earth Explorer 3D · v9.2</title>
 <style>
 :root{color-scheme:dark;--bg:#050b18;--panel:rgba(8,19,38,.82);--line:rgba(75,170,255,.2);--cyan:#4de3ff;--blue:#398cff;--muted:#7f9bb9}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#eaf6ff}
@@ -128,14 +128,50 @@ body{background:#01040b}
 .logo{box-shadow:0 0 32px rgba(31,209,255,.48),inset 0 0 22px rgba(87,231,255,.25)}
 .status{box-shadow:0 0 18px rgba(54,235,190,.08)}
 @media(max-width:700px){.hud-top{border:0;background:transparent;padding:3px 5px}.panel,.info{box-shadow:0 12px 42px rgba(0,0,0,.65)}}
-</style></style></head>
+</style></style>
+<style id="v92-desktop-presentation">
+/* Desktop-first presentation layer */
+@media (min-width: 1100px) {
+  .topbar { height: 78px; padding: 0 42px; }
+  .panel { top: 108px; left: 32px; width: 310px; max-height: calc(100vh - 210px); padding: 23px 21px 20px; }
+  .panel h1 { font-size: 25px; }
+  .panel .sub { font-size: 11px; }
+  .hud-top { top: 94px; width: min(520px, 38vw); }
+  .hud-right { top: 108px; right: 32px; width: 214px; }
+  .info { right: 32px; bottom: 92px; width: 264px; }
+  .detail { top: 108px; right: 32px; width: 310px; }
+  .hud-bottom { left: 32px; right: 32px; bottom: 18px; min-height: 54px; }
+  .hint { bottom: 66px; }
+}
+@media (min-width: 1500px) {
+  .panel { left: 48px; width: 324px; }
+  .hud-right { right: 48px; width: 230px; }
+  .info { right: 48px; width: 280px; }
+  .detail { right: 48px; width: 324px; }
+  .hud-bottom { left: 48px; right: 48px; }
+  .topbar { padding-left: 48px; padding-right: 48px; }
+}
+.top-actions { display:flex; align-items:center; gap:12px; pointer-events:auto; }
+#fullscreenBtn {
+  appearance:none; border:1px solid rgba(91,218,255,.48); color:#a9edff;
+  background:linear-gradient(135deg,rgba(8,48,72,.92),rgba(3,17,34,.92));
+  padding:9px 13px; border-radius:3px; font:9px ui-monospace,monospace;
+  letter-spacing:1.3px; cursor:pointer; box-shadow:0 0 18px rgba(36,183,232,.12);
+  transition:background .2s,border-color .2s,box-shadow .2s;
+}
+#fullscreenBtn:hover { border-color:#79f3ff; background:#0c3450; box-shadow:0 0 22px rgba(36,183,232,.24); }
+#fullscreenBtn:focus-visible { outline:2px solid #79f3ff; outline-offset:3px; }
+@media(max-width:700px){ .top-actions{gap:6px} #fullscreenBtn{display:none} }
+@media(prefers-reduced-motion:reduce){.scan-overlay:after{animation:none!important}}
+</style>
+</head>
 <body>
 <div id="scene"></div>
 <div class="scan-overlay" aria-hidden="true"></div><div class="orbit-reticle reticle-a" aria-hidden="true"></div><div class="orbit-reticle reticle-b" aria-hidden="true"></div>
 <div class="hud-top"><span>GLOBAL OBSERVATION NETWORK</span><span id="hudCoords">GLOBAL VIEW · EARTH</span><span>UPLINK <b>STABLE</b></span></div>
 <div class="hud-right"><div class="hud-label">ORBITAL COMMAND / PLANETARY STATUS</div><div class="hud-value">EARTH <em>01</em></div><div class="hud-rule"></div><div class="hud-stat"><span>ATMOSPHERE</span><b>ACTIVE</b></div><div class="hud-stat"><span>ORBITAL TRACK</span><b>LOCKED</b></div><div class="hud-stat"><span>DATA NODES</span><b id="hudNodes">0 / 14</b></div><div class="hud-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hud-caption">LIVE TELEMETRY FEED · ORBITAL SENSOR ARRAY</div></div>
 <div class="hud-bottom"><div><small>MISSION</small><b>GLOBAL CITY EXPLORATION</b></div><div><small>COORDINATE SYSTEM</small><b>WGS 84 · DECIMAL</b></div><div><small>RENDER ENGINE</small><b>THREE.JS / WEBGL</b></div><div class="hud-live"><i></i> LIVE SIMULATION</div></div>
-<header class="topbar"><div class="brand"><div class="logo">◎</div><div><strong>EARTH EXPLORER</strong><small>PLANETARY INTELLIGENCE SYSTEM · V9.1</small></div></div><div class="status"><i></i>SYSTEM ONLINE</div></header>
+<header class="topbar"><div class="brand"><div class="logo">◎</div><div><strong>EARTH EXPLORER</strong><small>PLANETARY INTELLIGENCE SYSTEM · V9.1</small></div></div><div class="top-actions"><div class="status"><i></i>SYSTEM ONLINE</div><button id="fullscreenBtn" type="button" aria-label="切换全屏展示">⛶ 全屏展示</button></div></header>
 <aside class="panel">
 <div class="eyebrow">PLANETARY EXPLORATION</div><h1>探索我们的<br>蓝色星球</h1><p class="sub">交互式三维地球 · 探索城市坐标与全球地理空间</p>
 <input id="search" class="search" placeholder="搜索城市 / 拼音 / Search..." autocomplete="off">
@@ -303,6 +339,17 @@ function renderCities(){const q=search.value.trim().toLowerCase();list.innerHTML
 search.addEventListener('input',renderCities);renderCities();
 const flags={rotation:true,clouds:true,atmosphere:true,markers:true,grid:false,routes:false};document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.toggle;flags[k]=!flags[k];b.classList.toggle('on',flags[k]);if(k==='clouds'){clouds.visible=flags[k];cloudVeil.visible=flags[k];}if(k==='atmosphere')atmosphere.visible=flags[k];if(k==='markers')markerGroup.visible=flags[k];if(k==='grid')gridGroup.visible=flags[k];if(k==='routes')routeGroup.visible=flags[k]}));
 let clock=0;function animate(){requestAnimationFrame(animate);clock+=.01;if(flags.rotation)earthGroup.rotation.y+=.0009;if(flags.clouds){clouds.rotation.y+=.00022;cloudVeil.rotation.y+=.00014;}orbitA.rotation.y+=.00035;orbitB.rotation.y-=.00019;satellite.rotation.y+=.004;markerObjects.forEach((m,i)=>{const s=1+Math.sin(clock*2+i)*.18;m.ring.scale.setScalar(s)});controls.update();renderer.render(scene,camera)}animate();
+const fullscreenBtn=document.querySelector('#fullscreenBtn');
+function syncFullscreenButton(){if(fullscreenBtn)fullscreenBtn.textContent=document.fullscreenElement?'⛶ 退出全屏':'⛶ 全屏展示'}
+async function togglePresentationFullscreen(){
+ try{
+  if(!document.fullscreenElement){if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast('当前浏览器不支持全屏展示，请使用浏览器全屏快捷键。')}
+  else if(document.exitFullscreen)await document.exitFullscreen();
+ }catch(error){toast('无法进入全屏，请检查浏览器权限。')}
+}
+if(fullscreenBtn)fullscreenBtn.addEventListener('click',togglePresentationFullscreen);
+document.addEventListener('fullscreenchange',syncFullscreenButton);
+document.addEventListener('keydown',event=>{if(event.key.toLowerCase()==='f'&&!event.repeat&&!event.target.closest('input,textarea,button,[contenteditable="true"]'))togglePresentationFullscreen()});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
 toast('提示：可点击地球城市标记或列表查看详情；收藏与打卡使用稳定城市 ID。');
 }catch(error){showEngineError(error);}
