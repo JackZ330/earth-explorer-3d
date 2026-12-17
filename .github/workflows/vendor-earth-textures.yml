@@ -1,0 +1,42 @@
+name: Vendor Earth texture assets
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "README.md"
+      - ".github/workflows/vendor-earth-textures.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  vendor-textures:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download pinned Three.js example textures
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          for file in earth_atmos_2048.jpg earth_normal_2048.jpg earth_specular_2048.jpg earth_clouds_1024.png; do
+            curl --fail --location --retry 3 --retry-delay 2 \
+              "https://threejs.org/examples/textures/planets/$file" \
+              --output "assets/$file"
+            test -s "assets/$file"
+          done
+      - name: Commit vendored assets
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          if ! git diff --cached --quiet; then
+            git commit -m "Vendor Earth texture assets for offline static hosting"
+            git push
+          fi
