@@ -1,46 +1,45 @@
-# AUTONOMOUS X — Intelligent Driving Simulation Platform
+# AUTONOMOUS X｜智能驾驶仿真与决策平台
 
-AUTONOMOUS X is a browser-based, interactive autonomous-driving simulation prototype built with Three.js and native HTML/CSS/JavaScript.
+AUTONOMOUS X 是一个基于浏览器运行的交互式自动驾驶仿真原型，采用 Three.js 与原生 HTML、CSS、JavaScript 构建。
 
-## Current prototype
+## 当前功能
 
-- Three-dimensional urban road environment with city blocks, lane markings and an intersection.
-- Ego vehicle with orbit/follow camera controls.
-- Autonomous pilot, intelligent avoidance and manual-control modes.
-- Configurable urban, highway, night and wet-road scenarios.
-- Simulated traffic and dynamically spawned obstacles.
-- Toggleable LiDAR visualization, perception overlays, planned trajectory, lane markings and sensor coverage.
-- Live telemetry, safety state, event log and velocity history.
-- Responsive control panels for desktop and mobile.
+- 三维城市道路、十字路口、建筑与车道标线。
+- 自车模型、环绕视角与跟随视角。
+- 自动驾驶、智能避障、手动驾驶三种模式入口。
+- 城市路口、高速巡航、夜间低能见度、湿滑路面四种场景。
+- 周围交通车辆与动态障碍物生成。
+- 激光雷达点云、目标感知框、规划轨迹、车道线、传感器范围图层开关。
+- 实时车速、加速度、转向角、电量、安全状态、事件日志与车速曲线。
+- 仿真速度、交通密度、暂停、继续、重置等控制。
+- 桌面端与移动端响应式界面，主界面为简体中文。
 
-## Run locally
+## 本地运行
 
-This is a static ES-module application. Serve the repository directory with any local HTTP server (opening the HTML file directly may block module imports).
-
-For example:
+这是一个静态 ES 模块项目。请通过本地 HTTP 服务运行，不建议直接双击 HTML 文件。
 
 ```bash
 python -m http.server 8080
 ```
 
-Then open `http://localhost:8080/autonomous-x/`.
+浏览器访问 `http://localhost:8080/autonomous-x/`。
 
-## Technology
+## 技术栈
 
-- Three.js 0.160.0 (CDN ES modules)
+- Three.js 0.160.0（CDN ES 模块）
 - OrbitControls
-- Native JavaScript, HTML and CSS
-- No build step, backend, account, or paid API required
+- 原生 JavaScript、HTML、CSS
+- 无需构建步骤、后端、账号或付费 API
 
-## Important scope note
+## 仿真范围说明
 
-This is a visual research/education simulation. Sensor returns, perception states, traffic behavior and vehicle dynamics are simulated and are not validated physical models. It must not be used to control a real vehicle.
+当前版本用于教学、科研展示与交互演示。传感器点云、感知结果、交通行为和车辆运动均为前端模拟，不是经过实车验证的物理模型，不得用于控制真实车辆。
 
-## Roadmap
+## 后续研发路线
 
-1. Replace simplified kinematics with a documented bicycle-model vehicle dynamics layer.
-2. Add deterministic scenario playback and repeatable benchmark runs.
-3. Implement grid-based occupancy mapping and A*/Hybrid-A* route planning.
-4. Add configurable sensor noise, occlusion and perception confidence.
-5. Export run summaries and benchmark metrics (collision rate, route completion, time-to-collision, comfort).
-6. Add scenario editor, keyboard steering UI and automated regression checks.
+1. 建立有明确参数与公式的单轨/自行车车辆动力学模型。
+2. 增加可复现的场景回放和基准测试。
+3. 实现占据栅格地图与 A* / Hybrid A* 路径规划。
+4. 增加传感器噪声、遮挡与感知置信度模拟。
+5. 导出仿真报告，统计碰撞率、路线完成率、碰撞时间 TTC、乘坐舒适性等指标。
+6. 增加场景编辑器、键盘驾驶交互与自动化回归测试。
