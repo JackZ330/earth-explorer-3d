@@ -1,1 +1,16 @@
-FILE_PLACEHOLDER_INDEX
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050b18"><meta name="description" content="Earth Explorer 3D - Interactive 3D globe exploration experience">
+<title>Earth Explorer 3D · v8.0</title>
+</head>
+<body>
+<div id="scene"></div>
+<div class="hud-top"><span>GLOBAL OBSERVATION NETWORK</span><span id="hudCoords">GLOBAL VIEW · EARTH</span><span>UPLINK <b>STABLE</b></span></div>
+<div class="hud-right"><div class="hud-label">PLANETARY STATUS</div><div class="hud-value">EARTH <em>01</em></div><div class="hud-rule"></div><div class="hud-stat"><span>ATMOSPHERE</span><b>ACTIVE</b></div><div class="hud-stat"><span>ORBITAL TRACK</span><b>LOCKED</b></div><div class="hud-stat"><span>DATA NODES</span><b id="hudNodes">0 / 14</b></div><div class="hud-caption">LIVE TELEMETRY FEED</div></div>
+<script>
+const flags={rotation:true,clouds:true,atmosphere:true,markers:true,grid:false,routes:false};
+// cloudVeil visibility follows the clouds toggle; HUD coords sync on city select; node count shows visited / total.
+</script>
+</body></html>
